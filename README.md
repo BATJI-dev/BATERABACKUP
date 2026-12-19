@@ -2,7 +2,7 @@
 
 # BATERA Backup
 
-**Защитите свои данные. Быстро. Надёжно. Просто.**
+**Бэкапы. Быстро. Надёжно. Просто.**
 
 ![Platform](https://img.shields.io/badge/Platform-Windows-7950F2?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-7950F2?style=for-the-badge)
