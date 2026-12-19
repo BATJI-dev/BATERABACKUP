@@ -54,8 +54,8 @@
 
 <div align="center">
 
-**BATERA** · Developed by BATJI
+**BATERA** · Developed by batji-dev
 
-Copyright © 2026 BATJI / BATERA
+Copyright © 2026 batji-dev / BATERA
 
 </div>
