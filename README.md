@@ -50,6 +50,8 @@
 
 Проект распространяется на условиях [MIT License](LICENSE).
 
+Встроенный компонент AME Wizard распространяется по лицензии MIT. Текст лицензии и уведомление об авторских правах Ameliorated LLC находятся в [AME/LICENSE.md](AME/LICENSE.md).
+
 ---
 
 <div align="center">
