@@ -1,0 +1,431 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:BATERABACKUP"
+        x:Class="BATERABACKUP.MainWindow"
+        Title="BATERABACKUP" Icon="avares://BATERABACKUP/Assets/baterabackup.ico" Width="1152" Height="768" MinWidth="850" MinHeight="540"
+        Background="#0F1120" Foreground="#F0ECFF" FontFamily="Segoe UI"
+        SystemDecorations="None" ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome" ExtendClientAreaTitleBarHeightHint="0"
+        WindowStartupLocation="CenterScreen"
+        RequestedThemeVariant="Dark">
+    <Window.Resources>
+        <ControlTheme x:Key="BateraButtonTheme" TargetType="Button">
+            <Setter Property="Background" Value="#25243A"/>
+            <Setter Property="BorderBrush" Value="#35344C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Background="{TemplateBinding Background}"
+                                      BorderBrush="{TemplateBinding BorderBrush}"
+                                      BorderThickness="{TemplateBinding BorderThickness}"
+                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      Padding="{TemplateBinding Padding}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </Window.Resources>
+    <Window.Styles>
+        <Style Selector="TextBlock.muted">
+            <Setter Property="Foreground" Value="#AEAFD9"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="FocusAdorner" Value="{x:Null}"/>
+            <Setter Property="Theme" Value="{StaticResource BateraButtonTheme}"/>
+        </Style>
+        <Style Selector="Button:focus-visible /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="#B79BF8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button:disabled /template/ ContentPresenter">
+            <Setter Property="Opacity" Value=".62"/>
+        </Style>
+        <Style Selector="Button.tile">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#292C49"/>
+            <Setter Property="Background" Value="#1B1E36"/>
+        </Style>
+        <Style Selector="Button.tile:pointerover /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="#585086"/>
+        </Style>
+        <Style Selector="Button.tile:pressed /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="#9A7AD0"/>
+        </Style>
+        <Style Selector="Button.nav">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#BDB9E3"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.nav.current">
+            <Setter Property="Background" Value="#281D50"/>
+            <Setter Property="Foreground" Value="#F1E7FF"/>
+        </Style>
+        <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="#4C3B72"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.archive:disabled /template/ ContentPresenter">
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                    <GradientStop Color="#6540B8" Offset="0"/>
+                    <GradientStop Color="#3E267E" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter>
+            <Setter Property="Foreground" Value="#D0BDE9"/>
+        </Style>
+        <Style Selector="Button.archive:pointerover /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="#C2A0FF"/>
+        </Style>
+        <Style Selector="Button.caption">
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+        <Style Selector="Button.caption:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#332650"/>
+        </Style>
+        <Style Selector="Button.caption:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#472B70"/>
+        </Style>
+        <Style Selector="Button.captionClose:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#A92F61"/>
+        </Style>
+        <Style Selector="Button.captionClose:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#C03B6B"/>
+        </Style>
+        <Style Selector="Image.cardRibbon">
+            <Setter Property="OpacityMask">
+                <LinearGradientBrush StartPoint="100%,0%" EndPoint="0%,100%">
+                    <GradientStop Color="White" Offset="0"/>
+                    <GradientStop Color="White" Offset=".45"/>
+                    <GradientStop Color="Transparent" Offset=".96"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+        <Style Selector="Border.resizeGrip">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+    </Window.Styles>
+    <Grid RowDefinitions="50,*,Auto">
+        <Border BorderBrush="#202137" BorderThickness="0,0,0,1" Background="#0E1020">
+            <Grid ColumnDefinitions="*,Auto" Margin="28,0,10,0">
+                <Border Background="Transparent" PointerPressed="TitleBarPointerPressed">
+                    <Image Source="avares://BATERABACKUP/Assets/batera-header.png"
+                           Width="184" Height="43" Stretch="Uniform" HorizontalAlignment="Left"
+                           VerticalAlignment="Center" IsHitTestVisible="False"
+                           AutomationProperties.Name="BATERA"/>
+                </Border>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="3">
+                    <Button Classes="caption" Click="MinimizeWindow" ToolTip.Tip="Свернуть"
+                            AutomationProperties.Name="Свернуть">
+                        <Path Data="M 2,8 H 12" Stroke="#BBB1EC" StrokeThickness="1.4"
+                              Width="14" Height="14" IsHitTestVisible="False"/>
+                    </Button>
+                    <Button Classes="caption captionClose" Click="CloseWindow" ToolTip.Tip="Закрыть"
+                            AutomationProperties.Name="Закрыть">
+                        <Path Data="M 3,3 L 11,11 M 11,3 L 3,11" Stroke="#BBB1EC"
+                              StrokeThickness="1.4" Width="14" Height="14" IsHitTestVisible="False"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1" ColumnDefinitions="19.1*,80.9*">
+            <Border BorderBrush="#202137" BorderThickness="0,0,1,0" ClipToBounds="True">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,100%" EndPoint="75%,0%">
+                        <GradientStop Color="#1C1037" Offset="0"/>
+                        <GradientStop Color="#101122" Offset=".37"/>
+                        <GradientStop Color="#111222" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Panel>
+                    <Image Source="avares://BATERABACKUP/Assets/ConceptA/navigation-ribbon.png" Width="198" Height="227" Stretch="Fill" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False"/>
+                    <StackPanel Margin="14,20,16,0">
+                        <Panel>
+                            <Button Classes="nav current" AutomationProperties.Name="Резервные копии" Click="ShowBackups">
+                                <StackPanel Orientation="Horizontal" Spacing="15">
+                                    <Path Data="M 1,10 L 10,2 L 19,10 M 4,8 V 18 H 8 V 12 H 12 V 18 H 16 V 8"
+                                          Width="21" Height="21" Stroke="#D9C2FF" StrokeThickness="1.8"/>
+                                    <TextBlock Text="Резервные копии" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Border Width="3" Margin="0,4" HorizontalAlignment="Left" Background="#B04CFF" CornerRadius="2" IsHitTestVisible="False"/>
+                        </Panel>
+                        <Button x:Name="NavDiscoverButton" Classes="nav" AutomationProperties.Name="Автопоиск" Click="DiscoverSources">
+                            <StackPanel Orientation="Horizontal" Spacing="15">
+                                <Path Data="M 14,14 L 19,19 M 15.5,9 A 6.5,6.5 0 1 1 2.5,9 A 6.5,6.5 0 1 1 15.5,9"
+                                      Width="21" Height="21" Stroke="#B9ACF6" StrokeThickness="1.8"/>
+                                <TextBlock Text="Автопоиск" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="ParametersButton" Classes="nav" AutomationProperties.Name="Параметры" Click="ShowSettings">
+                            <StackPanel Orientation="Horizontal" Spacing="15">
+                                <Path Data="M8 2 H12 L13 5 L16 4 L18 7 L16 10 L18 13 L16 16 L13 15 L12 18 H8 L7 15 L4 16 L2 13 L4 10 L2 7 L4 4 L7 5 Z M13 10 A3 3 0 1 1 7 10 A3 3 0 1 1 13 10"
+                                      Width="21" Height="21" Stroke="#B9ACF6" StrokeThickness="1.8"/>
+                                <TextBlock Text="Параметры" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="JournalButton" Classes="nav" AutomationProperties.Name="Журнал" Click="ShowJournal">
+                            <StackPanel Orientation="Horizontal" Spacing="15">
+                                <Path Data="M2 10 A8 8 0 1 1 4 16 M2 6 V 11 H 7 M10 5 V 10 L 14 12"
+                                      Width="21" Height="21" Stroke="#B9ACF6" StrokeThickness="1.8"/>
+                                <TextBlock Text="Журнал" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Panel>
+            </Border>
+            <ScrollViewer Grid.Column="1" x:Name="WorkspaceScroll" HorizontalScrollBarVisibility="Disabled">
+                <Border Padding="26,26,20,24">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="95%,100%">
+                            <GradientStop Color="#16182B" Offset="0"/>
+                            <GradientStop Color="#0E1120" Offset=".68"/>
+                            <GradientStop Color="#0F1120" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid ColumnDefinitions="70*,30*" ColumnSpacing="27">
+                        <StackPanel Spacing="17">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" MinHeight="61">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="Резервные копии" FontSize="27" FontWeight="SemiBold"/>
+                                    <TextBlock Classes="muted" Text="Защитите свои данные. Быстро. Надёжно. Просто." FontSize="13" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <Button x:Name="DiscoverButton" Grid.Column="1" Classes="tile" AutomationProperties.Name="Автопоиск" Click="DiscoverSources"
+                                        VerticalAlignment="Top" Height="38" Padding="12,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <Path Data="M 14,14 L 19,19 M 15.5,9 A 6.5,6.5 0 1 1 2.5,9 A 6.5,6.5 0 1 1 15.5,9"
+                                              Width="20" Height="20" Stroke="#B9ACF6" StrokeThickness="1.8"/>
+                                        <TextBlock Text="Автопоиск" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                            <Grid ColumnDefinitions="48.8*,51.2*" ColumnSpacing="12">
+                                <Button x:Name="AddFolderButton" Classes="tile" Height="50" AutomationProperties.Name="+ Папки" Click="AddFolders">
+                                    <Grid ColumnDefinitions="34,*,Auto" VerticalAlignment="Center" Margin="10,0,5,0">
+                                        <Path Data="M 2,5 H 8 L 11,8 H 19 Q 20,8 20,9 V 21 H 2 Z"
+                                              Width="24" Height="24" Stroke="#AA8CF9" StrokeThickness="1.9" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="+ Папки" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="›" Foreground="#7676A7" FontSize="21" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Button>
+                                <Button x:Name="AddFileButton" Grid.Column="1" Classes="tile" Height="50" AutomationProperties.Name="+ Файлы" Click="AddFiles">
+                                    <Grid ColumnDefinitions="34,*,Auto" VerticalAlignment="Center" Margin="10,0,5,0">
+                                        <Path Data="M 4,2 H 12 L 18,8 V 21 H 4 Z M 12,2 V 8 H 18"
+                                              Width="24" Height="24" Stroke="#B5B5F8" StrokeThickness="1.9" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="+ Файлы" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="›" Foreground="#7676A7" FontSize="21" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Button>
+                            </Grid>
+                            <Border Background="#15182B" BorderBrush="#292B44" BorderThickness="1" CornerRadius="11">
+                                <Grid RowDefinitions="42,344,96">
+                                    <Grid ColumnDefinitions="*,Auto,Auto" Margin="17,0" ColumnSpacing="8">
+                                        <TextBlock Text="Источники" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="CountText" Grid.Column="1" Classes="muted" FontSize="11" VerticalAlignment="Center"/>
+                                        <Button x:Name="RemoveButton" Grid.Column="2" Content="Убрать" Click="RemoveSources"
+                                                IsVisible="False" FontSize="11" Padding="7,4"/>
+                                    </Grid>
+                                    <Border Grid.Row="1" BorderBrush="#22253D" BorderThickness="0,1,0,1"
+                                            DragDrop.AllowDrop="True" DragDrop.DragOver="SourceDragOver" DragDrop.Drop="SourceDrop">
+                                        <Panel>
+                                            <ListBox x:Name="SourcesList" Margin="17,0" SelectionMode="Multiple" Background="Transparent"
+                                                     AutomationProperties.Name="Источники резервной копии" SelectionChanged="SourceSelectionChanged">
+                                                <ListBox.Styles>
+                                                    <Style Selector="ListBoxItem">
+                                                        <Setter Property="Padding" Value="0"/>
+                                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                    </Style>
+                                                </ListBox.Styles>
+                                                <ListBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="x:String">
+                                                        <Border Height="56" BorderBrush="#22253B" BorderThickness="0,0,0,1">
+                                                            <Grid ColumnDefinitions="46,*,Auto" Margin="9,0,4,0" ToolTip.Tip="{Binding}">
+                                                                <Path Data="M 2,5 H 8 L 11,8 H 20 V 21 H 2 Z" Width="24" Height="24"
+                                                                      Stroke="#B6BCFF" StrokeThickness="2" VerticalAlignment="Center"/>
+                                                                <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                                                                    <TextBlock Text="{Binding Converter={x:Static local:MainWindow.SourceName}}" TextTrimming="CharacterEllipsis" FontWeight="Medium"/>
+                                                                    <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" Classes="muted" FontSize="11"/>
+                                                                </StackPanel>
+                                                                <TextBlock Grid.Column="2" Text="›" FontSize="22" Classes="muted" VerticalAlignment="Center"/>
+                                                            </Grid>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ListBox.ItemTemplate>
+                                            </ListBox>
+                                            <StackPanel x:Name="EmptyText" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                        Spacing="7" IsHitTestVisible="False">
+                                                <Path Data="M 2,5 H 8 L 11,8 H 20 V 21 H 2 Z" Width="24" Height="24"
+                                                      Stroke="#A58BEA" StrokeThickness="1.5" HorizontalAlignment="Center"/>
+                                                <TextBlock Text="Перетащите сюда файлы или папки" Classes="muted" HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Panel>
+                                    </Border>
+                                    <Button x:Name="CreateButton" Grid.Row="2" Classes="tile archive" Margin="12,12" BorderBrush="#8956F7"
+                                            AutomationProperties.Name="Создать .bin" Click="CreateBackup" IsEnabled="False">
+                                        <Button.Background>
+                                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                                <GradientStop Color="#8553EF" Offset="0"/>
+                                                <GradientStop Color="#5831DD" Offset=".42"/>
+                                                <GradientStop Color="#3317A4" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Button.Background>
+                                        <Grid ColumnDefinitions="57,*,Auto" VerticalAlignment="Center" Margin="9,0,9,0">
+                                            <Image Source="avares://BATERABACKUP/Assets/ConceptA/archive-icon.png" Width="30" Height="35" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                            <StackPanel Grid.Column="1" Spacing="3">
+                                                <TextBlock Text="Создать .bin" FontSize="16" FontWeight="SemiBold"/>
+                                                <TextBlock Text="Сформировать резервную копию в виде архива" Classes="muted" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="→" Classes="muted" FontSize="24" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="14">
+                            <Button x:Name="RestoreButton" Classes="tile" Height="195" Padding="0"
+                                    BorderBrush="#353058" AutomationProperties.Name="Восстановить файлы" Click="RestoreBackup">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                        <GradientStop Color="#242048" Offset="0"/>
+                                        <GradientStop Color="#15172D" Offset=".78"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <Panel ClipToBounds="True">
+                                    <Image Classes="cardRibbon" Source="avares://BATERABACKUP/Assets/ConceptA/restore-ribbon.png" Width="124" Height="102" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"/>
+                                    <StackPanel Margin="21,25,17,0" Spacing="8">
+                                        <Image Source="avares://BATERABACKUP/Assets/ConceptA/restore-icon.png" Width="46" Height="44" HorizontalAlignment="Left" IsHitTestVisible="False"/>
+                                        <TextBlock Text="Восстановить файлы" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                        <TextBlock Text="Вернуть данные из резервной копии .bin" Classes="muted" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <TextBlock Text="→" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="24" Classes="muted" Margin="0,0,18,14"/>
+                                </Panel>
+                            </Button>
+                            <Button x:Name="WindowsCard" Classes="tile" Height="195" Padding="0" BorderBrush="#384369" AutomationProperties.Name="Настройки Windows">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                        <GradientStop Color="#2A3051" Offset="0"/>
+                                        <GradientStop Color="#171C32" Offset=".75"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedRight">
+                                        <StackPanel Spacing="9" Width="236">
+                                            <TextBlock Text="Настройки Windows" FontSize="16" FontWeight="SemiBold"/>
+                                            <TextBlock Text="Экспорт и восстановление параметров через Playbook (.apbx)." TextWrapping="Wrap"/>
+                                            <Button x:Name="SaveSettingsButton" Content="Сохранить Playbook…" Click="SaveWindowsSettings" HorizontalAlignment="Stretch"/>
+                                            <Button x:Name="RestoreSettingsButton" Content="Восстановить настройки…" Click="RestoreWindowsSettings" HorizontalAlignment="Stretch"/>
+                                        </StackPanel>
+                                    </Flyout>
+                                </Button.Flyout>
+                                <Panel ClipToBounds="True">
+                                    <Image Source="avares://BATERABACKUP/Assets/ConceptA/windows-decoration.png" Width="66" Height="88" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,0,0" IsHitTestVisible="False"/>
+                                    <StackPanel Margin="21,25,17,0" Spacing="8">
+                                        <Image Source="avares://BATERABACKUP/Assets/ConceptA/windows-icon.png" Width="43" Height="44" HorizontalAlignment="Left" IsHitTestVisible="False"/>
+                                        <TextBlock Text="Настройки Windows" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                        <TextBlock Text="Экспорт и восстановление Playbook" Classes="muted" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <TextBlock Text="→" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="24" Classes="muted" Margin="0,0,18,14"/>
+                                </Panel>
+                            </Button>
+                            <Button x:Name="AmeCard" Classes="tile" Height="195" Padding="0" BorderBrush="#302951" AutomationProperties.Name="AME Wizard">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                        <GradientStop Color="#252048" Offset="0"/>
+                                        <GradientStop Color="#15172D" Offset=".77"/>
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <Button.Flyout>
+                                    <Flyout Placement="TopEdgeAlignedRight">
+                                        <StackPanel Spacing="9" Width="236">
+                                            <TextBlock Text="AME Wizard" FontSize="16" FontWeight="SemiBold"/>
+                                            <TextBlock Text="Перед запуском сохраняется снимок настроек Windows." TextWrapping="Wrap"/>
+                                            <TextBox x:Name="AmeOptions" Watermark="Опции Playbook (необязательно)" AutomationProperties.Name="Опции AME Playbook"/>
+                                            <Button x:Name="RunAmeButton" Content="Выбрать папку Playbook…" Click="RunAme" HorizontalAlignment="Stretch"/>
+                                        </StackPanel>
+                                    </Flyout>
+                                </Button.Flyout>
+                                <Panel ClipToBounds="True">
+                                    <Image Classes="cardRibbon" Source="avares://BATERABACKUP/Assets/ConceptA/ame-ribbon.png" Width="106" Height="99" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"/>
+                                    <StackPanel Margin="21,25,17,0" Spacing="8">
+                                        <Image Source="avares://BATERABACKUP/Assets/ConceptA/ame-icon.png" Width="45" Height="45" HorizontalAlignment="Left" IsHitTestVisible="False"/>
+                                        <TextBlock Text="AME Wizard" FontSize="16" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                                        <TextBlock Text="Автоматизация резервного копирования" Classes="muted" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <TextBlock Text="→" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="24" Classes="muted" Margin="0,0,18,14"/>
+                                </Panel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </ScrollViewer>
+        </Grid>
+        <Border x:Name="StatusBar" Grid.Row="2" IsVisible="False" Padding="22,6" Background="#0F1120" BorderThickness="0,1,0,0" BorderBrush="#202137">
+            <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
+                <TextBlock x:Name="StatusText" Classes="muted" Text="Готово к работе" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" MinHeight="24"/>
+                <Button x:Name="OpenButton" Grid.Column="1" IsVisible="False" Content="Открыть папку" Click="OpenResult"/>
+                <Button x:Name="CancelButton" Grid.Column="2" IsVisible="False" Content="Отмена" Click="CancelOperation"/>
+                <ProgressBar x:Name="ActivityBar" Grid.Row="1" Grid.ColumnSpan="3" IsIndeterminate="True"
+                             IsVisible="False" Height="3" Margin="0,6,0,0"/>
+            </Grid>
+        </Border>
+        <Grid x:Name="ResizeGrips" Grid.RowSpan="3" RowDefinitions="6,*,6" ColumnDefinitions="6,*,6"
+              PointerPressed="ResizeGripPressed">
+            <Border Classes="resizeGrip" Tag="NorthWest" Cursor="TopLeftCorner"/>
+            <Border Classes="resizeGrip" Grid.Column="1" Tag="North" Cursor="SizeNorthSouth"/>
+            <Border Classes="resizeGrip" Grid.Column="2" Tag="NorthEast" Cursor="TopRightCorner"/>
+            <Border Classes="resizeGrip" Grid.Row="1" Tag="West" Cursor="SizeWestEast"/>
+            <Border Classes="resizeGrip" Grid.Row="1" Grid.Column="2" Tag="East" Cursor="SizeWestEast"/>
+            <Border Classes="resizeGrip" Grid.Row="2" Tag="SouthWest" Cursor="BottomLeftCorner"/>
+            <Border Classes="resizeGrip" Grid.Row="2" Grid.Column="1" Tag="South" Cursor="SizeNorthSouth"/>
+            <Border Classes="resizeGrip" Grid.Row="2" Grid.Column="2" Tag="SouthEast" Cursor="BottomRightCorner"/>
+        </Grid>
+    </Grid>
+</Window>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

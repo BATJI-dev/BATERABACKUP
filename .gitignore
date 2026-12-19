@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+Releases/
+*.user
+*.suo
+*.bin
+.env
+.env.*
+photo_2026-11-10_03-48-36.jpg
